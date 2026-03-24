@@ -1,0 +1,291 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "DocumentAuditor.xaml",
+      "uniqueId": "92e39c27-bd58-4b51-95c5-f1995ab6d8ab",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "UiPathEventConnector": {
+            "type": "string"
+          },
+          "UiPathEvent": {
+            "type": "string"
+          },
+          "UiPathEventObjectType": {
+            "type": "string"
+          },
+          "UiPathEventObjectId": {
+            "type": "string"
+          },
+          "UiPathAdditionalEventData": {
+            "type": "string"
+          },
+          "in_PDFCertPath": {
+            "type": "string"
+          },
+          "in_TemplateGuidePath": {
+            "type": "string"
+          },
+          "in_CompanyName": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_AuditFindings": {
+            "type": "string"
+          },
+          "out_CertIsValid": {
+            "type": "boolean"
+          },
+          "out_AnomaliesDetected": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "filePath": "GreenClaimAnalyst.xaml",
+      "uniqueId": "cfc1b5f5-1810-4506-bdb8-0441768142a3",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "UiPathEventConnector": {
+            "type": "string"
+          },
+          "UiPathEvent": {
+            "type": "string"
+          },
+          "UiPathEventObjectType": {
+            "type": "string"
+          },
+          "UiPathEventObjectId": {
+            "type": "string"
+          },
+          "UiPathAdditionalEventData": {
+            "type": "string"
+          },
+          "in_MarketingTextPath": {
+            "type": "string"
+          },
+          "in_AuditFindings": {
+            "type": "string"
+          },
+          "in_CertIsValid": {
+            "type": "boolean"
+          },
+          "in_AnomaliesDetected": {
+            "type": "string"
+          },
+          "in_CompanyName": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_GreenwashingFlags": {
+            "type": "string"
+          },
+          "out_TrustScore": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          },
+          "out_GreenClaimSummary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "73d270d8-bade-47a2-be85-28a3cffb3acd",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "UiPathEventConnector": {
+            "type": "string"
+          },
+          "UiPathEvent": {
+            "type": "string"
+          },
+          "UiPathEventObjectType": {
+            "type": "string"
+          },
+          "UiPathEventObjectId": {
+            "type": "string"
+          },
+          "UiPathAdditionalEventData": {
+            "type": "string"
+          },
+          "in_PDFToAnalyze": {
+            "$ref": "#/definitions/job-attachment"
+          },
+          "in_TemplateGuidePath": {
+            "type": "string"
+          },
+          "in_SignatureTemplateImage": {
+            "$ref": "#/definitions/job-attachment"
+          }
+        },
+        "required": [],
+        "definitions": {
+          "job-attachment": {
+            "type": "object",
+            "properties": {
+              "ID": {
+                "type": "string",
+                "description": "Orchestrator attachment key"
+              },
+              "FullName": {
+                "type": "string",
+                "description": "File name"
+              },
+              "MimeType": {
+                "type": "string",
+                "description": "The MIME type of the content, such as \"application/json\" or \"image/png"
+              },
+              "Metadata": {
+                "type": "object",
+                "description": "Dictionary<string, string> of metadata",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "ID"
+            ],
+            "x-uipath-resource-kind": "JobAttachment"
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_IsAuthentic": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "filePath": "RapidAID_VerificationPipeline.xaml",
+      "uniqueId": "db92609c-d7cd-48ee-b497-2f46049d99da",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "UiPathEventConnector": {
+            "type": "string"
+          },
+          "UiPathEvent": {
+            "type": "string"
+          },
+          "UiPathEventObjectType": {
+            "type": "string"
+          },
+          "UiPathEventObjectId": {
+            "type": "string"
+          },
+          "UiPathAdditionalEventData": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "filePath": "SendVerificationReport.xaml",
+      "uniqueId": "bb4ae41f-a419-4b1a-85e9-de427c546c1e",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "UiPathEventConnector": {
+            "type": "string"
+          },
+          "UiPathEvent": {
+            "type": "string"
+          },
+          "UiPathEventObjectType": {
+            "type": "string"
+          },
+          "UiPathEventObjectId": {
+            "type": "string"
+          },
+          "UiPathAdditionalEventData": {
+            "type": "string"
+          },
+          "in_BusinessOwnerEmail": {
+            "type": "string"
+          },
+          "in_CompanyName": {
+            "type": "string"
+          },
+          "in_TrustScore": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          },
+          "in_CertIsValid": {
+            "type": "boolean"
+          },
+          "in_AnomaliesDetected": {
+            "type": "string"
+          },
+          "in_GreenwashingFlags": {
+            "type": "string"
+          },
+          "in_AuditFindings": {
+            "type": "string"
+          },
+          "in_GreenClaimSummary": {
+            "type": "string"
+          },
+          "in_AuditDate": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "filePath": "UpdateDashboard.xaml",
+      "uniqueId": "6736cef7-a816-44c5-bd3e-f36a50fa82e2",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "UiPathEventConnector": {
+            "type": "string"
+          },
+          "UiPathEvent": {
+            "type": "string"
+          },
+          "UiPathEventObjectType": {
+            "type": "string"
+          },
+          "UiPathEventObjectId": {
+            "type": "string"
+          },
+          "UiPathAdditionalEventData": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

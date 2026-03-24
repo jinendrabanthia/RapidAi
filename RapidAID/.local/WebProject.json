@@ -1,0 +1,405 @@
+{
+  "Snapshot": {
+    "Id": "41c34d0c-29cd-4e00-a070-0ca09ac6705b",
+    "ExpressionLanguage": "VisualBasic",
+    "ProjectType": "Process",
+    "Name": "RapidAID",
+    "Description": "Blank Process",
+    "LastModifiedTime": "2026-03-24T17:53:27.6166585Z",
+    "CreationTime": "2026-03-21T12:35:46.2058371Z",
+    "UserId": "7edb6115-ef84-4ab9-8770-0f799299a801",
+    "RootFolder": {
+      "Name": "41c34d0c-29cd-4e00-a070-0ca09ac6705b",
+      "Folders": [
+        {
+          "Id": "861517df-57d8-4163-8c84-5c0dc383a9a1",
+          "Name": ".tmh",
+          "Folders": [],
+          "Files": [
+            {
+              "Id": "2663bb29-7cd0-4f44-9a37-d02b3ae7357b",
+              "Name": "config.json",
+              "IsMain": false
+            }
+          ]
+        },
+        {
+          "Id": "cfe55e6c-0f09-414c-931a-ace985a66522",
+          "Name": "Data",
+          "Folders": [
+            {
+              "Id": "c5d3d30c-8f13-4619-8dca-0dfdc361b03b",
+              "Name": "Marketing_Claims",
+              "Folders": [],
+              "Files": [
+                {
+                  "Id": "542be060-da4c-408e-9e02-6e52bdd918ce",
+                  "Name": "claims.txt",
+                  "IsMain": false
+                }
+              ]
+            },
+            {
+              "Id": "97b24513-1e98-4031-a0e6-3cea0a23b948",
+              "Name": "Certificates",
+              "Folders": [],
+              "Files": [
+                {
+                  "Id": "dfb831c8-6c1c-4c88-8a70-6b67233cbeba",
+                  "Name": "test_cert.pdf",
+                  "IsMain": false
+                }
+              ]
+            }
+          ],
+          "Files": [
+            {
+              "Id": "024781f9-c8f0-48d4-8f96-839656a6914a",
+              "Name": "claims.txt",
+              "IsMain": false
+            }
+          ]
+        },
+        {
+          "Id": "9920e897-e32f-4f87-91f8-0c38ebcff71b",
+          "Name": ".entities",
+          "Folders": [],
+          "Files": [
+            {
+              "Id": "EntitiesBundle.DxSb2knFWkowJBoWOm8mOSHysU4sRaOWV27knauw.zip",
+              "Name": "EntitiesBundle.DxSb2knFWkowJBoWOm8mOSHysU4sRaOWV27knauw.zip",
+              "IsMain": false
+            }
+          ]
+        },
+        {
+          "Id": "c0b817d0-478b-47a6-b703-f4fb3780578d",
+          "Name": ".objects",
+          "Folders": [],
+          "Files": [
+            {
+              "Id": "4876537a-ed97-459f-9d8e-d13a56239854",
+              "Name": ".type",
+              "IsMain": false
+            },
+            {
+              "Id": "d5950af5-27f9-4b3b-ac07-ca13b2d5708f",
+              "Name": ".metadata",
+              "IsMain": false
+            }
+          ]
+        },
+        {
+          "Id": "9af0f206-243b-4bfd-8723-22090947e095",
+          "Name": ".project",
+          "Folders": [],
+          "Files": [
+            {
+              "Id": "d13a33a6-3824-4680-be1c-b71a4c8ef8d9",
+              "Name": "JitCustomTypes.json",
+              "IsMain": false
+            },
+            {
+              "Id": "3c09394d-84f9-4276-9899-f6d1c4a762de",
+              "Name": "design.json",
+              "IsMain": false
+            },
+            {
+              "Id": "545569df-67e9-4ce7-91f9-65056fade1ab",
+              "Name": "PackageBindingsMetadata.json",
+              "IsMain": false
+            }
+          ]
+        },
+        {
+          "Id": "fb7f0750-5c01-49b5-b4b2-9f71fce7a185",
+          "Name": ".settings",
+          "Folders": [
+            {
+              "Id": "ac00ee6d-3346-45a6-a642-abd0f51b1d04",
+              "Name": "Debug",
+              "Folders": [],
+              "Files": [
+                {
+                  "Id": "331c26ad-6435-4f49-aadc-d5c9a79bd197",
+                  "Name": "settings-bae7c370.json",
+                  "IsMain": false
+                },
+                {
+                  "Id": "41a1ad59-8e9a-4886-8ada-f5a0a55c2a99",
+                  "Name": "settings-590bb27b.json",
+                  "IsMain": false
+                },
+                {
+                  "Id": "8634e0c4-9ebf-4394-8c2f-bde23120569b",
+                  "Name": "settings-9e9290da.json",
+                  "IsMain": false
+                }
+              ]
+            },
+            {
+              "Id": "4ad93ac2-be45-4aae-a5ae-3b4b62a70f22",
+              "Name": "Design",
+              "Folders": [],
+              "Files": [
+                {
+                  "Id": "f5f5e589-4c11-4065-9a67-6beebd6ce8c8",
+                  "Name": "settings-590bb27b.json",
+                  "IsMain": false
+                }
+              ]
+            },
+            {
+              "Id": "5c958655-76e1-484c-a9ee-a2ef6e11266a",
+              "Name": "Release",
+              "Folders": [],
+              "Files": [
+                {
+                  "Id": "7d80a367-26d2-47de-8b2b-d38da96d0fbf",
+                  "Name": "settings-bae7c370.json",
+                  "IsMain": false
+                },
+                {
+                  "Id": "0697a5fa-e5de-4be6-899e-4da058de4fcb",
+                  "Name": "settings-590bb27b.json",
+                  "IsMain": false
+                },
+                {
+                  "Id": "9aec064a-a9ef-4f4d-a2d2-66d4f0ff74d2",
+                  "Name": "settings-9e9290da.json",
+                  "IsMain": false
+                }
+              ]
+            }
+          ],
+          "Files": []
+        },
+        {
+          "Id": "2d59a901-c920-4066-87de-71415abd6661",
+          "Name": ".local",
+          "Folders": [
+            {
+              "Id": "e69f6214-bafb-42c8-ac3f-fb395110033d",
+              "Name": "sw-import",
+              "Folders": [],
+              "Files": [
+                {
+                  "Id": "9a2bc74d-234e-46db-bc3a-c9a7a167023b",
+                  "Name": "JitCustomTypesSchema.json",
+                  "IsMain": false
+                }
+              ]
+            }
+          ],
+          "Files": []
+        }
+      ],
+      "Files": [
+        {
+          "Id": "7b66694a-1727-4fa0-a14f-8dcfc31fb959",
+          "Name": "entry-points.json",
+          "IsMain": false
+        },
+        {
+          "Id": "c6f8aadb-c27d-4b4f-8aa1-7a861416e9aa",
+          "Name": "project.json",
+          "IsMain": false
+        },
+        {
+          "Id": "97360972-7b85-4621-9ad5-f6b23de0257e",
+          "Name": "SendVerificationReport.xaml",
+          "IsMain": false
+        },
+        {
+          "Id": "9de350e7-e465-462b-bf01-90ca26846cbc",
+          "Name": "Main.xaml",
+          "IsMain": true
+        },
+        {
+          "Id": "a578b854-f9fa-46e5-8fa2-40104a70e146",
+          "Name": "DocumentAuditor.xaml.json",
+          "IsMain": false
+        },
+        {
+          "Id": "ebc82531-2c37-42fc-b11e-a1c6309496fb",
+          "Name": "setup_test_files.ps1",
+          "IsMain": false
+        },
+        {
+          "Id": "2fbab1f7-0397-4cc7-91f0-d0ff7d163130",
+          "Name": "UpdateDashboard.xaml.json",
+          "IsMain": false
+        },
+        {
+          "Id": "f20366a1-3c76-47eb-82cd-5dc94bc2ba8d",
+          "Name": "GreenClaimAnalyst.xaml.json",
+          "IsMain": false
+        },
+        {
+          "Id": "f1238b95-2191-48c9-a629-6e794aab6ad9",
+          "Name": "Main.xaml.json",
+          "IsMain": false
+        },
+        {
+          "Id": "d9551e12-6b34-47ec-a6dd-9f5838977a81",
+          "Name": "UpdateDashboard.xaml",
+          "IsMain": false
+        },
+        {
+          "Id": "137310d4-44b3-4d90-b44b-8f3fc66ed780",
+          "Name": "RapidAID_VerificationPipeline.xaml.json",
+          "IsMain": false
+        },
+        {
+          "Id": "6129263e-a0c1-423c-aeab-8f34dba3133c",
+          "Name": "RapidAID_VerificationPipeline.xaml",
+          "IsMain": false
+        },
+        {
+          "Id": "8d082d51-da02-4870-a2b5-d60ed350942e",
+          "Name": "GreenClaimAnalyst.xaml",
+          "IsMain": false
+        },
+        {
+          "Id": "ea2343c5-a853-4770-ba58-1affe607a106",
+          "Name": "project.uiproj",
+          "IsMain": false
+        },
+        {
+          "Id": "811c47b7-4837-49a4-9b6d-b78b4605629b",
+          "Name": "DocumentAuditor.xaml",
+          "IsMain": false
+        },
+        {
+          "Id": "f18702ca-2b3b-4950-b09a-c218cd9aa99b",
+          "Name": "SendVerificationReport.xaml.json",
+          "IsMain": false
+        }
+      ]
+    },
+    "Dependencies": [
+      {
+        "Name": "UiPath.DocumentUnderstanding.Activities",
+        "Version": "2.17.2"
+      },
+      {
+        "Name": "UiPath.DocumentUnderstanding.ML.Activities",
+        "Version": "[2.0.0-preview]"
+      },
+      {
+        "Name": "UiPath.FormActivityLibrary",
+        "Version": "2.0.8"
+      },
+      {
+        "Name": "UiPath.GSuite.Activities",
+        "Version": "[3.7.11]"
+      },
+      {
+        "Name": "UiPath.IntegrationService.Activities",
+        "Version": "1.23.0"
+      },
+      {
+        "Name": "UiPath.Mail.Activities",
+        "Version": "2.7.10"
+      },
+      {
+        "Name": "UiPath.Persistence.Activities",
+        "Version": "1.8.1"
+      },
+      {
+        "Name": "UiPath.System.Activities",
+        "Version": "[26.2.0]"
+      },
+      {
+        "Name": "UiPath.WebAPI.Activities",
+        "Version": "[2.4.0]"
+      }
+    ],
+    "HasTrigger": false,
+    "DisableAutoUpdate": false
+  },
+  "OriginalFilesHash": {
+    "project.uiproj": "em\u002Bvg5wVezLRxWAArFAmwaPxQ8kDRfjZStfYm0V5pao=",
+    "RapidAID_VerificationPipeline.xaml": "l67R9lLch16guJp8kDwYN0HBx316icwVBw7qEhd0EFk=",
+    "Data/claims.txt": "MruUrnvgUgUMneCSh4uLB4ynsIpf/9KrV4f5GPCtOWM=",
+    "SendVerificationReport.xaml": "Oq44c9yUv7N4l6jE8ytirSayTugf22kMPcOY8HCnB4A=",
+    "RapidAID_VerificationPipeline.xaml.json": "09jADAb2Gjc2nwl5Jmbm4zHnCQsJOdNxe9LgDS3gBFg=",
+    "Data/Marketing_Claims/claims.txt": "NKP1FUAGycGetGik2gl9iTLeG7ZRKvz0nVPVIIISdP4=",
+    ".settings/Release/settings-590bb27b.json": "uYpD4FP/jOIIf92KdHnMkS//XV7gzD/Grl6mqlW\u002B5kw=",
+    ".project/JitCustomTypes.json": "xkde\u002BIbIPYi/0ylhLqbGCKg6kkeZS82PN46dD5pY8/4=",
+    ".settings/Debug/settings-9e9290da.json": "l/jRrxQRgieW0nyHmqAsi3ds9G/h5HKreJ/LV5ZDKz4=",
+    "GreenClaimAnalyst.xaml": "p0RCRM6TWsGZJv0V6Sqb\u002BWCxQcFypox5BEFS0bIV8Dw=",
+    "project.json": "zQDd4kap8fuZCL\u002BsNiuTU4VKAJoiIEMje/xSJL4ZbUc=",
+    "GreenClaimAnalyst.xaml.json": "NgSPCFPp3BKMPjQwhtV9CbGrKH5UYrbyJ75hoPLUDf8=",
+    ".project/design.json": "D1f9H44ht\u002Bs2pCbXw5MEuq5cz60YKu8d7bi05HsrbK0=",
+    "UpdateDashboard.xaml": "lp8EHqMYKYd1wfHoxcZjK1efQRB3UfSmsAH9PgQbW\u002BE=",
+    "Data/Certificates/test_cert.pdf": "tN7xhaJg5/lDdPz6o3vTjZd4gy0HbMuXeycPooiUjpc=",
+    ".settings/Design/settings-590bb27b.json": "aoGh7fTAfMCVQhIvqSYp7XagF7O9EM55KmzuIEVDIe0=",
+    ".tmh/config.json": "h46eoezYT8wW99FSCp0OgQA/hsoWiFWwsBjpoTDPcZg=",
+    ".settings/Debug/settings-590bb27b.json": "uYpD4FP/jOIIf92KdHnMkS//XV7gzD/Grl6mqlW\u002B5kw=",
+    "UpdateDashboard.xaml.json": "OCdaTqZRZFzYSMfWqSRBXJM8lwlk5pLb/QbyldFdG5o=",
+    "Main.xaml.json": "P/a8EUag39zHje0KWt1GLeO\u002BioJtjNA1aclmAXmBEeE=",
+    "setup_test_files.ps1": "9mUPJRYn8cbWXrAAYr2Q/AHkNJAV/XVdtAYfiC2djGw=",
+    "DocumentAuditor.xaml.json": "GzKr7QLQuk7jJhfuRyy1XvWFDAfHip6t\u002ByvOZECwt4Q=",
+    ".settings/Debug/settings-bae7c370.json": "8YnU9Lh8fA0P3ky0fkauM3n/kOiuQmQEetSCfMZJnLs=",
+    ".settings/Release/settings-9e9290da.json": "l/jRrxQRgieW0nyHmqAsi3ds9G/h5HKreJ/LV5ZDKz4=",
+    "Main.xaml": "/zrf07qaogXUfsknWw4HhwsC8h1SSUjQ5QYUma6dH0k=",
+    ".settings/Release/settings-bae7c370.json": "8YnU9Lh8fA0P3ky0fkauM3n/kOiuQmQEetSCfMZJnLs=",
+    "SendVerificationReport.xaml.json": "oVzUDWSu9pEFMah6BQTCbSRCgbA3aZyTHbnVN9evsZ0=",
+    ".project/PackageBindingsMetadata.json": "EeiGzdOgXAemqoOHAHYIgbgwmWf87\u002BTMRfihxN26d1g=",
+    ".project/JitCustomTypesSchema.json": "Lat2o5qPWmXYngKjOjLAbMjeXwZIa1bxP0450ddkckE=",
+    ".objects/.metadata": "Aqz4ykZ\u002BkVoliJIHE2qIfP2iLRV0nObRrcWpminoh3M=",
+    "entry-points.json": "GWgFP\u002BxqDXChyforX\u002ByOcRBi6MfRkIbQtWb13RpxEoo=",
+    "DocumentAuditor.xaml": "4gHytWuN9Oiw/JEdxEaGTnXPM2wRV9qShZS7z1dueH8=",
+    ".objects/.type": "3CCz1dLN34L60zKCHKXppO/c7eSic6oZPStJW9zJKCU="
+  },
+  "OriginalFolders": [
+    ".settings/Release",
+    "Data",
+    ".settings/Design",
+    ".templates",
+    ".tmh",
+    ".objects",
+    "Data/Certificates",
+    ".entities",
+    "Data/Marketing_Claims",
+    ".project",
+    ".settings",
+    ".settings/Debug"
+  ],
+  "StudioWebFiles": [
+    "project.uiproj",
+    "RapidAID_VerificationPipeline.xaml",
+    "Data/claims.txt",
+    "SendVerificationReport.xaml",
+    "RapidAID_VerificationPipeline.xaml.json",
+    "Data/Marketing_Claims/claims.txt",
+    ".settings/Release/settings-590bb27b.json",
+    ".project/JitCustomTypes.json",
+    ".settings/Debug/settings-9e9290da.json",
+    "GreenClaimAnalyst.xaml",
+    "project.json",
+    "GreenClaimAnalyst.xaml.json",
+    ".project/design.json",
+    "UpdateDashboard.xaml",
+    "Data/Certificates/test_cert.pdf",
+    ".settings/Design/settings-590bb27b.json",
+    ".tmh/config.json",
+    ".settings/Debug/settings-590bb27b.json",
+    "UpdateDashboard.xaml.json",
+    "Main.xaml.json",
+    "setup_test_files.ps1",
+    "DocumentAuditor.xaml.json",
+    ".settings/Debug/settings-bae7c370.json",
+    ".settings/Release/settings-9e9290da.json",
+    "Main.xaml",
+    ".settings/Release/settings-bae7c370.json",
+    "SendVerificationReport.xaml.json",
+    ".project/PackageBindingsMetadata.json",
+    ".project/JitCustomTypesSchema.json",
+    ".objects/.metadata",
+    "entry-points.json",
+    "DocumentAuditor.xaml",
+    ".objects/.type"
+  ]
+}

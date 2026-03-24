@@ -1,0 +1,631 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="RapidAID_VerificationPipeline" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:p="http://schemas.uipath.com/workflow/activities/intelligentocr" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugade="clr-namespace:UiPath.GSuite.Activities.Drive.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugam="clr-namespace:UiPath.GSuite.Activities.Models;assembly=UiPath.GSuite.Activities" xmlns:ugase="clr-namespace:UiPath.GSuite.Activities.Sheets.Enums;assembly=UiPath.GSuite.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uisad="clr-namespace:UiPath.IntelligentOCR.StudioWeb.Activities.DataExtraction;assembly=UiPath.IntelligentOCR.StudioWeb.Activities" xmlns:uisape="clr-namespace:UiPath.IntelligentOCR.StudioWeb.Activities.PDF.ExtractPDFText;assembly=UiPath.IntelligentOCR.StudioWeb.Activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:upaf="clr-namespace:UiPath.Persistence.Activities.FormTask;assembly=UiPath.Persistence.Activities" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities" xmlns:usau1="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="UiPathEventConnector" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEvent" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEventObjectType" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEventObjectId" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathAdditionalEventData" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:RapidAID_VerificationPipeline.UiPathEventConnector>
+    <InArgument x:TypeArguments="x:String" />
+  </this:RapidAID_VerificationPipeline.UiPathEventConnector>
+  <this:RapidAID_VerificationPipeline.UiPathEvent>
+    <InArgument x:TypeArguments="x:String" />
+  </this:RapidAID_VerificationPipeline.UiPathEvent>
+  <this:RapidAID_VerificationPipeline.UiPathEventObjectType>
+    <InArgument x:TypeArguments="x:String" />
+  </this:RapidAID_VerificationPipeline.UiPathEventObjectType>
+  <this:RapidAID_VerificationPipeline.UiPathEventObjectId>
+    <InArgument x:TypeArguments="x:String" />
+  </this:RapidAID_VerificationPipeline.UiPathEventObjectId>
+  <this:RapidAID_VerificationPipeline.UiPathAdditionalEventData>
+    <InArgument x:TypeArguments="x:String" />
+  </this:RapidAID_VerificationPipeline.UiPathAdditionalEventData>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>RapidAID_VerificationPipeline_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.DataExtraction</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.DocumentClassification</x:String>
+      <x:String>UiPath.IntelligentOCR.DataExtraction</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Microsoft.Win32.SafeHandles</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Configuration.Assemblies</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.CodeDom.Compiler</x:String>
+      <x:String>System.Buffers</x:String>
+      <x:String>System.Buffers.Text</x:String>
+      <x:String>System.Buffers.Binary</x:String>
+      <x:String>System.Threading</x:String>
+      <x:String>System.Threading.Tasks</x:String>
+      <x:String>System.Threading.Tasks.Sources</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.Unicode</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Security.Principal</x:String>
+      <x:String>System.Security.Permissions</x:String>
+      <x:String>System.Security.Cryptography</x:String>
+      <x:String>System.Runtime</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Runtime.Remoting</x:String>
+      <x:String>System.Runtime.ExceptionServices</x:String>
+      <x:String>System.Runtime.ConstrainedExecution</x:String>
+      <x:String>System.Runtime.Versioning</x:String>
+      <x:String>System.Runtime.Loader</x:String>
+      <x:String>System.Runtime.Intrinsics</x:String>
+      <x:String>System.Runtime.Intrinsics.Wasm</x:String>
+      <x:String>System.Runtime.Intrinsics.Arm</x:String>
+      <x:String>System.Runtime.Intrinsics.X86</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.InteropServices.ObjectiveC</x:String>
+      <x:String>System.Runtime.InteropServices.Marshalling</x:String>
+      <x:String>System.Runtime.InteropServices.ComTypes</x:String>
+      <x:String>System.Runtime.CompilerServices</x:String>
+      <x:String>System.Resources</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Reflection.Metadata</x:String>
+      <x:String>System.Reflection.Emit</x:String>
+      <x:String>System.IO.Enumeration</x:String>
+      <x:String>System.Diagnostics.SymbolStore</x:String>
+      <x:String>System.Diagnostics.Contracts</x:String>
+      <x:String>System.Diagnostics.CodeAnalysis</x:String>
+      <x:String>System.Diagnostics.Tracing</x:String>
+      <x:String>System.Collections.Concurrent</x:String>
+      <x:String>Internal</x:String>
+      <x:String>System.CodeDom</x:String>
+      <x:String>Microsoft.CSharp</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Linq.Expressions.Interpreter</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>UiPath.Workflow.Runtime</x:String>
+      <x:String>System.Activities.Tracking</x:String>
+      <x:String>System.Activities.Statements.Tracking</x:String>
+      <x:String>System.Activities.Runtime</x:String>
+      <x:String>System.Activities.Runtime.DurableInstancing</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Activities.ParallelTracking</x:String>
+      <x:String>System.Activities.Hosting</x:String>
+      <x:String>System.Activities.Persistence</x:String>
+      <x:String>System.Activities.DurableInstancing</x:String>
+      <x:String>System.ComponentModel.Design.Serialization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Security.Authentication.ExtendedProtection</x:String>
+      <x:String>System.Timers</x:String>
+      <x:String>System.ComponentModel.Design</x:String>
+      <x:String>System.Xml.Schema</x:String>
+      <x:String>System.Xml.Xsl</x:String>
+      <x:String>System.Xml.Xsl.Runtime</x:String>
+      <x:String>System.Xml.XPath</x:String>
+      <x:String>System.Xml.Resolvers</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>Microsoft.VisualBasic.FileIO</x:String>
+      <x:String>System.Security.Authentication</x:String>
+      <x:String>System.Net.Cache</x:String>
+      <x:String>System.Net.NetworkInformation</x:String>
+      <x:String>System.Net.Security</x:String>
+      <x:String>System.Net.Sockets</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.DataExtraction</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Results</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Dom</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.PDF.ExtractPDFText</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.PDF</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>Newtonsoft.Json.Serialization</x:String>
+      <x:String>UiPath.Persistence.Activities.FormTask</x:String>
+      <x:String>UiPath.Persistence.Activities.Model.Task</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models.FilterBuilder</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Helpers.TypeDetailsCustomization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Activities</x:String>
+      <x:String>UiPath.Platform.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>UiPath.Persistence.Activities.BaseTask</x:String>
+      <x:String>UiPath.Persistence.Activities</x:String>
+      <x:String>UiPath.GSuite.Activities.Drive.Enums</x:String>
+      <x:String>UiPath.GSuite.Drive.Models</x:String>
+      <x:String>UiPath.GSuite.Models</x:String>
+      <x:String>UiPath.GSuite.Activities.Models</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.GSuite.Activities.Sheets.Enums</x:String>
+      <x:String>UiPath.GSuite.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.GSuite.Sheets.Contracts</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.Mail.Outlook.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.CDC9DAE285E_generateTextCompletion_Create.Bundle</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.CE2C8351E6A_v2_sub_generateChatCompletion_Create.Bundle</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>CDC9DAE285E_generate.i4Q6BdPibD1gIvl138zeag</AssemblyReference>
+      <AssemblyReference>CE2C8351E6A_v2_sub_g.JSenDTZY5P1itYSewSke6</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Registry</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Concurrent</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.Process</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.StackTrace</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.IO.MemoryMappedFiles</AssemblyReference>
+      <AssemblyReference>System.IO.Pipes</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.NetworkInformation</AssemblyReference>
+      <AssemblyReference>System.Net.Ping</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.Security</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>System.Net.Sockets</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Private.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Resources.Writer</AssemblyReference>
+      <AssemblyReference>System.Runtime.CompilerServices.VisualC</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Claims</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography.Pkcs</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography.ProtectedData</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Security.Principal.Windows</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.CodePages</AssemblyReference>
+      <AssemblyReference>System.Text.Encodings.Web</AssemblyReference>
+      <AssemblyReference>System.Text.Json</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Threading</AssemblyReference>
+      <AssemblyReference>System.Threading.AccessControl</AssemblyReference>
+      <AssemblyReference>System.Threading.Tasks.Parallel</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms.Design</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xml.XPath.XDocument</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentProcessing.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentUnderstanding.ML.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntegrationService.Activities.Runtime</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Vision.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:WorkflowViewState.IdRef="Sequence_463">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="emailSubject" />
+      <Variable x:TypeArguments="x:String" Name="emailBody" />
+      <Variable x:TypeArguments="x:String" Name="emailUsername" />
+      <Variable x:TypeArguments="x:String" Name="spreadsheetId" />
+      <Variable x:TypeArguments="x:String" Name="trustRating" />
+      <Variable x:TypeArguments="x:String" Name="marketingText" />
+      <Variable x:TypeArguments="x:String" Name="claimPrompt" />
+      <Variable x:TypeArguments="x:String" Name="aiClaimResponse" />
+      <Variable x:TypeArguments="upr:ILocalResource" Name="pdfResource" />
+      <Variable x:TypeArguments="x:String" Name="pdfText" />
+      <Variable x:TypeArguments="x:String" Name="templateGuideContent" />
+      <Variable x:TypeArguments="x:String" Name="auditPrompt" />
+      <Variable x:TypeArguments="x:String" Name="in_PDFCertPath" />
+      <Variable x:TypeArguments="x:String" Name="in_TemplateGuidePath" />
+      <Variable x:TypeArguments="x:String" Name="out_AuditFindings" />
+      <Variable x:TypeArguments="x:Boolean" Name="out_CertIsValid" />
+      <Variable x:TypeArguments="x:String" Name="out_AnomaliesDetected" />
+      <Variable x:TypeArguments="x:String" Name="in_MarketingTextPath" />
+      <Variable x:TypeArguments="x:String" Name="out_GreenwashingFlags" />
+      <Variable x:TypeArguments="x:Int32" Name="out_TrustScore" />
+      <Variable x:TypeArguments="x:String" Name="out_GreenClaimSummary" />
+      <Variable x:TypeArguments="x:String" Name="in_BusinessOwnerEmail" />
+      <Variable x:TypeArguments="x:String" Name="in_CompanyName" />
+      <Variable x:TypeArguments="x:Int32" Name="in_TrustScore" />
+      <Variable x:TypeArguments="x:Boolean" Name="in_CertIsValid" />
+      <Variable x:TypeArguments="x:String" Name="in_AnomaliesDetected" />
+      <Variable x:TypeArguments="x:String" Name="in_GreenwashingFlags" />
+      <Variable x:TypeArguments="x:String" Name="in_AuditFindings" />
+      <Variable x:TypeArguments="x:String" Name="in_GreenClaimSummary" />
+      <Variable x:TypeArguments="x:String" Name="in_AuditDate" />
+      <Variable x:TypeArguments="x:String" Name="str_pdfPath" />
+      <Variable x:TypeArguments="x:String" Name="str_DocumentText" />
+      <Variable x:TypeArguments="uisad:IDocumentData(uisad:ExtendedExtractionResultsForDocumentData)" Name="extractionResults" />
+      <Variable x:TypeArguments="sd:DataSet" Name="ds_Results" />
+      <Variable x:TypeArguments="x:Boolean" Name="pdfFileExists" />
+      <Variable x:TypeArguments="x:String" Name="str_MarketingClaims" />
+      <Variable x:TypeArguments="x:String" Name="str_AIPrompt" />
+      <Variable x:TypeArguments="x:String" Name="str_AIResponse" />
+      <Variable x:TypeArguments="x:String" Name="Reasoning" />
+      <Variable x:TypeArguments="njl:JObject" Name="aiJsonResponse" />
+    </Sequence.Variables>
+    <ui:ManualTrigger Result="{x:Null}" DisplayName="Start the process manually." sap:VirtualizedContainerService.HintSize="1294.4,110.4" sap2010:WorkflowViewState.IdRef="ManualTrigger_16" />
+    <TryCatch DisplayName="Agent 1: Document Auditor - Error Handling" sap:VirtualizedContainerService.HintSize="1294.4,88.8" sap2010:WorkflowViewState.IdRef="TryCatch_17">
+      <TryCatch.Try>
+        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_451">
+          <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_450">
+            <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_449">
+              <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_448">
+                <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_447">
+                  <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_446">
+                    <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_445">
+                      <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_444">
+                        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_443">
+                          <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_442">
+                            <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_441">
+                              <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_440">
+                                <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_439">
+                                  <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_438">
+                                    <Sequence DisplayName="Agent 1: Document Auditor" sap2010:WorkflowViewState.IdRef="Sequence_437">
+                                      <Assign DisplayName="Assign: Set PDF Certificate Path" sap2010:WorkflowViewState.IdRef="Assign_63">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:String">[str_pdfPath]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:String">["Data\Certificates\test_cert.pdf"]</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <ui:PathExists DisplayName="Check if PDF certificate file exists and get resource" Exists="[pdfFileExists]" sap2010:WorkflowViewState.IdRef="PathExists_15" Path="[str_pdfPath]" PathType="File" Resource="[pdfResource]" />
+                                      <uisape:ExtractPDFText FilePassword="{x:Null}" ApplyOcr="True" DisplayName="Digitize Certificate PDF" sap2010:WorkflowViewState.IdRef="ExtractPDFText_15" OcrEngine="UIPATH_DOCUMENT_OCR" PdfFile="[pdfResource]" Text="[str_DocumentText]" />
+                                      <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisad:ExtendedExtractionResultsForDocumentData" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" GenerateData="{x:Null}" ModernDocumentTypeId="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" ProjectTag="{x:Null}" ProjectVersionNumber="{x:Null}" Prompt="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" ApplyAutoValidation="False" DisplayName="Data Extraction Scope" DocType="generative_extractor" ExtractionResults="[extractionResults]" FileInput="[pdfResource]" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_15" ProjectId="00000000-0000-0000-0000-000000000000" TimeoutInSeconds="3600">
+                                        <p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
+                                          <InArgument x:TypeArguments="s:Nullable(x:Int32)">
+                                            <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="0" />
+                                          </InArgument>
+                                        </p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
+                                        <p:ExtractDocumentDataWithDocumentData.GptPromptWithVariables>
+                                          <InArgument x:TypeArguments="x:String" x:Key="ExpiryDate">Extract the expiration or valid until date of the certificate.</InArgument>
+                                          <InArgument x:TypeArguments="x:String" x:Key="HasSeal">Is there a circular official seal, a QR code, or a holographic stamp visible on the document?</InArgument>
+                                        </p:ExtractDocumentDataWithDocumentData.GptPromptWithVariables>
+                                      </p:ExtractDocumentDataWithDocumentData>
+                                      <Assign DisplayName="Export Extraction Results to DataSet" sap2010:WorkflowViewState.IdRef="Assign_64">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="sd:DataSet">[ds_Results]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="sd:DataSet">[New System.Data.DataSet()]</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <If Condition="[((((((((((((((((((((((((((((Date.Parse(ds_Results.Tables(0).Rows(0)(&quot;ExpiryDate&quot;).ToString()))))))))))))))) &lt; Date.Now))))))))))))))]" DisplayName="Check: Is Certificate Expired?" sap2010:WorkflowViewState.IdRef="If_41">
+                                        <If.Then>
+                                          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_416">
+                                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_415">
+                                              <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_414">
+                                                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_413">
+                                                  <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_412">
+                                                    <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_411">
+                                                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_410">
+                                                        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_409">
+                                                          <ui:LogMessage DisplayName="Log: Certificate Expired" sap2010:WorkflowViewState.IdRef="LogMessage_75" Level="Warn" Message="[&quot;Alert: Certificate is Expired!&quot;]" />
+                                                        </Sequence>
+                                                      </Sequence>
+                                                    </Sequence>
+                                                  </Sequence>
+                                                </Sequence>
+                                              </Sequence>
+                                            </Sequence>
+                                          </Sequence>
+                                        </If.Then>
+                                        <If.Else>
+                                          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_436">
+                                            <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_435">
+                                              <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_434">
+                                                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_433">
+                                                  <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_432">
+                                                    <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_431">
+                                                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_430">
+                                                        <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_429">
+                                                          <If Condition="[Equals(ds_Results.Tables(0).Rows(0)(&quot;HasSeal&quot;).ToString().ToLower(), &quot;false&quot;)]" DisplayName="Check: Is Seal Missing?" sap2010:WorkflowViewState.IdRef="If_40">
+                                                            <If.Then>
+                                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_422">
+                                                                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_421">
+                                                                  <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_420">
+                                                                    <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_419">
+                                                                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_418">
+                                                                        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_417">
+                                                                          <ui:LogMessage DisplayName="Log: No Seal Detected" sap2010:WorkflowViewState.IdRef="LogMessage_76" Level="Warn" Message="[&quot;Alert: Possible Fraud - No Seal Detected&quot;]" />
+                                                                        </Sequence>
+                                                                      </Sequence>
+                                                                    </Sequence>
+                                                                  </Sequence>
+                                                                </Sequence>
+                                                              </Sequence>
+                                                            </If.Then>
+                                                            <If.Else>
+                                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_428">
+                                                                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_427">
+                                                                  <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_426">
+                                                                    <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_425">
+                                                                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_424">
+                                                                        <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_423">
+                                                                          <ui:LogMessage DisplayName="Log: Document Valid" sap2010:WorkflowViewState.IdRef="LogMessage_77" Level="Info" Message="[&quot;Document Validated Successfully&quot;]" />
+                                                                        </Sequence>
+                                                                      </Sequence>
+                                                                    </Sequence>
+                                                                  </Sequence>
+                                                                </Sequence>
+                                                              </Sequence>
+                                                            </If.Else>
+                                                          </If>
+                                                        </Sequence>
+                                                      </Sequence>
+                                                    </Sequence>
+                                                  </Sequence>
+                                                </Sequence>
+                                              </Sequence>
+                                            </Sequence>
+                                          </Sequence>
+                                        </If.Else>
+                                      </If>
+                                    </Sequence>
+                                  </Sequence>
+                                </Sequence>
+                              </Sequence>
+                            </Sequence>
+                          </Sequence>
+                        </Sequence>
+                      </Sequence>
+                    </Sequence>
+                  </Sequence>
+                </Sequence>
+              </Sequence>
+            </Sequence>
+          </Sequence>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_16">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence sap2010:WorkflowViewState.IdRef="Sequence_452" />
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:ReadTextFile File="{x:Null}" Content="[str_MarketingClaims]" DisplayName="Agent 2: Read Marketing Claims" FileName="[&quot;Data\Marketing_Claims\claims.txt&quot;]" sap:VirtualizedContainerService.HintSize="1294.4,88.8" sap2010:WorkflowViewState.IdRef="ReadTextFile_13" />
+    <Assign DisplayName="Agent 2: Build AI Greenwashing Prompt" sap:VirtualizedContainerService.HintSize="1294.4,88.8" sap2010:WorkflowViewState.IdRef="Assign_65">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[str_AIPrompt]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Format("You are a Greenwashing Fraud Detector. The verified certificate expires on: {0}. The company's marketing claims are: {1}. Compare them. Does the marketing exaggerate or lie based on the certificate? Output ONLY a JSON with two keys: 'TrustScore' (a number from 1 to 10) and 'Reasoning' (a short string).", ds_Results.Tables(0).Rows(0)("ExpiryDate").ToString(), str_MarketingClaims)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Agent 2: Parse AI JSON Response" sap:VirtualizedContainerService.HintSize="1294.4,173.6" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_11" JsonObject="[aiJsonResponse]" JsonString="[str_AIResponse]" />
+    <Assign DisplayName="Agent 2: Extract TrustScore from JSON" sap:VirtualizedContainerService.HintSize="1294.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_66">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_TrustScore]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(aiJsonResponse("TrustScore").ToString())]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Agent 2: Extract Reasoning from JSON" sap:VirtualizedContainerService.HintSize="1294.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_67">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[Reasoning]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[aiJsonResponse("Reasoning").ToString()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[out_TrustScore &lt; 5]" DisplayName="Human-in-the-Loop: Low Trust Score Check" sap:VirtualizedContainerService.HintSize="1294.4,1450.4" sap2010:WorkflowViewState.IdRef="If_42">
+      <If.Then>
+        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_457">
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="550.4,836.8" sap2010:WorkflowViewState.IdRef="Sequence_456">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="516.8,776.8" sap2010:WorkflowViewState.IdRef="Sequence_455">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="483.2,693.6" sap2010:WorkflowViewState.IdRef="Sequence_454">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,610.4" sap2010:WorkflowViewState.IdRef="Sequence_453">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <upaf:CreateFormTask BucketFolderPath="{x:Null}" BucketName="{x:Null}" BulkFormLayout="{x:Null}" DynamicFormPath="{x:Null}" ExternalTag="{x:Null}" FormLayout="{x:Null}" Labels="{x:Null}" TaskOutput="{x:Null}" TimeoutMs="{x:Null}" BulkFormLayoutGuid="7682dccf-e455-4a69-9ac8-4994428868fc" DisplayName="Human Review: Create Action Center Task" EnableBulkEdit="False" EnableDynamicForms="False" EnableV2="False" FormLayoutGuid="8243ba28-c156-4774-b03d-2d5bd6473cf6" GenerateInputFields="True" sap:VirtualizedContainerService.HintSize="416,361.6" sap2010:WorkflowViewState.IdRef="CreateFormTask_12" TaskCatalog="RapidAID Audit Review" TaskPriority="Medium" TaskTitle="[String.Format(&quot;RapidAID Manual Audit Required - Low Trust Score: {0}&quot;, out_TrustScore.ToString())]">
+                    <upaf:CreateFormTask.FormData>
+                      <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                    </upaf:CreateFormTask.FormData>
+                  </upaf:CreateFormTask>
+                  <ui:LogMessage DisplayName="Log: Human Review Task Created" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_78" Level="Warn" Message="[String.Format(&quot;Human review task created for low trust score. TrustScore: {0}/10. Reasoning: {1}&quot;, out_TrustScore.ToString(), Reasoning)]" />
+                </Sequence>
+              </Sequence>
+            </Sequence>
+          </Sequence>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_462">
+          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="550.4,475.2" sap2010:WorkflowViewState.IdRef="Sequence_461">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="516.8,415.2" sap2010:WorkflowViewState.IdRef="Sequence_460">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="483.2,332" sap2010:WorkflowViewState.IdRef="Sequence_459">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,248.8" sap2010:WorkflowViewState.IdRef="Sequence_458">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log: No Human Review Needed" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_79" Level="Info" Message="[String.Format(&quot;Trust score acceptable ({0}/10). Proceeding with automated report.&quot;, out_TrustScore.ToString())]" />
+                </Sequence>
+              </Sequence>
+            </Sequence>
+          </Sequence>
+        </Sequence>
+      </If.Else>
+    </If>
+    <uga:WriteRowConnections AllFields="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" DataRow="{x:Null}" Spreadsheet="{x:Null}" TemplateBrowserItemFriendlyName="{x:Null}" TemplateBrowserItemId="{x:Null}" ArrayRow="[New Object() {&quot;GreenLife Farms&quot;, ds_Results.Tables(0).Rows(0)(&quot;ExpiryDate&quot;).ToString(), out_TrustScore.ToString(), Reasoning}]" AuthScopesInvalid="False" DataType="ArrayRow" DisplayName="Integration: Log Results to Transparency Dashboard" HasHeaders="False" sap:VirtualizedContainerService.HintSize="1294.4,392.8" sap2010:WorkflowViewState.IdRef="WriteRowConnections_2" ItemSelectionMode="UrlOrId" ManualEntrySpreadsheetId="[spreadsheetId]" Range="Transparency Dashboard" RowPosition="0" UseConnectionService="True" WorkingWithTemplateSpreadsheet="False" WriteMode="Append">
+      <uga:WriteRowConnections.FileIdBackup>
+        <usau:BackupSlot x:TypeArguments="ugade:EDriveItemMode" StoredValue="{x:Null}" x:Name="__ReferenceID0">
+          <usau:BackupSlot.BackupValues>
+            <scg:Dictionary x:TypeArguments="ugade:EDriveItemMode, scg:List(x:Object)" />
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </uga:WriteRowConnections.FileIdBackup>
+      <uga:WriteRowConnections.InputDataTypeBackup>
+        <usau:BackupSlot x:TypeArguments="ugase:InputDataType" StoredValue="{x:Null}">
+          <usau:BackupSlot.BackupValues>
+            <scg:Dictionary x:TypeArguments="ugase:InputDataType, scg:List(x:Object)" />
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </uga:WriteRowConnections.InputDataTypeBackup>
+      <uga:WriteRowConnections.Item>
+        <ugam:DriveItemArgument Backup="{x:Reference __ReferenceID0}" BrowserId="{x:Null}" ConnectionDescriptor="{x:Null}" ConnectionKey="{x:Null}" DriveId="{x:Null}" Existing="{x:Null}" FriendlyName="{x:Null}" FullPath="{x:Null}" ParentId="{x:Null}" ParentIdFriendlyName="{x:Null}" RelativePath="{x:Null}" IdOrUrl="[spreadsheetId]" InputMode="UrlOrId">
+          <ugam:DriveItemArgument.FullPathHint>
+            <InArgument x:TypeArguments="x:String">
+              <Literal x:TypeArguments="x:String" Value="" />
+            </InArgument>
+          </ugam:DriveItemArgument.FullPathHint>
+          <ugam:DriveItemArgument.ParentIdFullPathHint>
+            <InArgument x:TypeArguments="x:String">
+              <Literal x:TypeArguments="x:String" Value="" />
+            </InArgument>
+          </ugam:DriveItemArgument.ParentIdFullPathHint>
+        </ugam:DriveItemArgument>
+      </uga:WriteRowConnections.Item>
+      <uga:WriteRowConnections.RangeWriteModeBackup>
+        <usau:BackupSlot x:TypeArguments="ugase:RangeWriteMode" StoredValue="{x:Null}">
+          <usau:BackupSlot.BackupValues>
+            <scg:Dictionary x:TypeArguments="ugase:RangeWriteMode, scg:List(x:Object)" />
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </uga:WriteRowConnections.RangeWriteModeBackup>
+      <uga:WriteRowConnections.State>
+        <uga:ActivityState />
+      </uga:WriteRowConnections.State>
+    </uga:WriteRowConnections>
+    <ui:SendOutlookMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" UseRichTextEditor="{x:Null}" Account="calmdoctorjr@gmail.com" Body="[String.Format(&quot;Hello,{0}{0}Your recent audit is complete. Your RapidAID Trust Score is: {1}/10.{0}{0}Audit Reasoning: {2}{0}{0}Please ensure your public claims match your verified documentation.&quot;, Environment.NewLine, out_TrustScore.ToString(), Reasoning)]" ConnectionMode="LegacyConfiguration" DisplayName="Integration: Send Verification Report Email" sap:VirtualizedContainerService.HintSize="1294.4,226.4" sap2010:WorkflowViewState.IdRef="SendOutlookMail_11" Importance="Normal" IsBodyHtml="False" IsDraft="False" Sensitivity="Normal" Subject="RapidAID: Your Eco-Label Verification Results" To="calmdoctorjr@gmail.com" UseISConnection="False">
+      <ui:SendOutlookMail.ConnectionDetailsBackupSlot>
+        <usau1:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
+          <usau1:BackupSlot.BackupValues>
+            <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+          </usau1:BackupSlot.BackupValues>
+        </usau1:BackupSlot>
+      </ui:SendOutlookMail.ConnectionDetailsBackupSlot>
+      <ui:SendOutlookMail.Files>
+        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="4">
+          <x:Null />
+        </scg:List>
+      </ui:SendOutlookMail.Files>
+    </ui:SendOutlookMail>
+    <ui:LogMessage DisplayName="Log: RapidAID Pipeline Complete" sap:VirtualizedContainerService.HintSize="1294.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_80" Message="[String.Format(&quot;RapidAID Eco-Label Verification Pipeline completed successfully. Company: GreenLife Farms | TrustScore: {0}/10 | Reasoning: {1}&quot;, out_TrustScore.ToString(), Reasoning)]" />
+  </Sequence>
+</Activity>

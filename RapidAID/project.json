@@ -1,0 +1,95 @@
+{
+  "name": "RapidAID",
+  "projectId": "65ef93f0-1c4f-4800-ae38-14cb8bc0f8fb",
+  "description": "Blank Process",
+  "main": "Main.xaml",
+  "dependencies": {
+    "UiPath.DocumentUnderstanding.Activities": "2.17.2",
+    "UiPath.DocumentUnderstanding.ML.Activities": "[2.0.0-preview]",
+    "UiPath.FormActivityLibrary": "2.0.8",
+    "UiPath.GSuite.Activities": "[3.7.11]",
+    "UiPath.IntegrationService.Activities": "1.23.0",
+    "UiPath.Mail.Activities": "2.7.10",
+    "UiPath.Persistence.Activities": "1.8.1",
+    "UiPath.System.Activities": "[26.2.0]",
+    "UiPath.WebAPI.Activities": "[2.4.0]"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.0",
+  "studioVersion": "26.0.188.0",
+  "projectVersion": "1.0.0",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
+    "workflowSerialization": "NewtonsoftJson",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "73d270d8-bade-47a2-be85-28a3cffb3acd",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "DocumentAuditor.xaml",
+      "uniqueId": "92e39c27-bd58-4b51-95c5-f1995ab6d8ab",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "GreenClaimAnalyst.xaml",
+      "uniqueId": "cfc1b5f5-1810-4506-bdb8-0441768142a3",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "UpdateDashboard.xaml",
+      "uniqueId": "6736cef7-a816-44c5-bd3e-f36a50fa82e2",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "SendVerificationReport.xaml",
+      "uniqueId": "bb4ae41f-a419-4b1a-85e9-de427c546c1e",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "RapidAID_VerificationPipeline.xaml",
+      "uniqueId": "db92609c-d7cd-48ee-b497-2f46049d99da",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows"
+}
